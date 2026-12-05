@@ -119,7 +119,7 @@ textarea {
 #btn {
     width: 100%;
     padding: 16px;
-    background-color: #9BBDFD;
+    background-color: #ff70c1;
     color: white;
     border: none;
     border-radius: 10px;
@@ -129,7 +129,7 @@ textarea {
 }
 
 #btn:hover {
-    background-color: #ff70c1;
+    background-color: #9BBDFD;
     transform: translateY(-2px);
 }
 
