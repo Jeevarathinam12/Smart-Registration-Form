@@ -1,8 +1,7 @@
 
-/* Importing Google Fonts */
+/* Import Font */
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Mogra&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 
-/* Reset */
 * {
     margin: 0;
     padding: 0;
@@ -10,20 +9,24 @@
     font-family: "Archivo Black", sans-serif;
 }
 
-/* Body */
+/* Full Page Background */
 html {
+    width: 100%;
     min-height: 100%;
+    background: #a9c5fa;
 }
 
 body {
+    width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
 
     background-image: url("https://static.vecteezy.com/system/resources/previews/042/370/990/large_2x/colorful-abstract-blur-gradient-background-design-concept-vector.jpg");
 
+    background-size: 100% 100%;
+    background-position: center;
     background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
+    background-attachment: fixed;
 
     display: flex;
     justify-content: center;
@@ -32,14 +35,14 @@ body {
     padding: 30px 20px;
 }
 
-/* Main Container */
+/* Main Form */
 .main {
-    background-color: rgba(255, 255, 255, 0.10);
-
     width: 100%;
     max-width: 650px;
 
-    padding: clamp(25px, 5vw, 60px);
+    padding: 60px;
+
+    background: rgba(255, 255, 255, 0.08);
 
     border-radius: 30px;
 
@@ -53,10 +56,9 @@ body {
 /* Heading */
 h1 {
     color: #222;
-    font-size: clamp(25px, 4vw, 32px);
+    font-size: 32px;
     text-align: center;
     margin-bottom: 35px;
-    font-weight: 700;
 }
 
 /* Form */
@@ -74,7 +76,6 @@ form div {
 label {
     display: block;
     font-size: 14px;
-    font-weight: 500;
     color: #444;
     margin-bottom: 8px;
 }
@@ -84,17 +85,12 @@ input,
 textarea {
     width: 100%;
     padding: 15px 18px;
-
     border: none;
     outline: none;
-
     background-color: #f4f5f8;
-
     border-radius: 10px;
-
     font-size: 14px;
     color: #333;
-
     transition: 0.3s;
 }
 
@@ -111,7 +107,7 @@ textarea {
     resize: none;
 }
 
-/* Character Counter */
+/* Counter */
 #wordcounter {
     color: #888;
     font-size: 12px;
@@ -119,20 +115,15 @@ textarea {
     margin-top: 8px;
 }
 
-/* Submit Button */
+/* Button */
 #btn {
     width: 100%;
     padding: 16px;
-
     background-color: #9BBDFD;
     color: white;
-
     border: none;
     border-radius: 10px;
-
     font-size: 16px;
-    font-weight: 600;
-
     cursor: pointer;
     transition: 0.3s;
 }
@@ -145,14 +136,19 @@ textarea {
 /* Mobile Responsive */
 @media (max-width: 600px) {
 
+    html {
+        background: #a9c5fa;
+    }
+
     body {
         min-height: 100vh;
         min-height: 100dvh;
 
         padding: 20px 15px;
 
-        background-size: cover;
-        background-position: center center;
+        background-size: 100% 100%;
+        background-position: center;
+        background-attachment: fixed;
 
         align-items: center;
     }
@@ -168,14 +164,9 @@ textarea {
         margin-bottom: 30px;
     }
 
-    form div {
-        margin-bottom: 20px;
-    }
-
     input,
     textarea {
         padding: 14px;
-        font-size: 14px;
     }
 
     textarea {
@@ -187,7 +178,7 @@ textarea {
     }
 }
 
-/* Small Mobile Screens */
+/* Small Mobile */
 @media (max-width: 380px) {
 
     body {
@@ -200,9 +191,5 @@ textarea {
 
     h1 {
         font-size: 22px;
-    }
-
-    label {
-        font-size: 13px;
     }
 }
