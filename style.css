@@ -192,11 +192,4 @@ textarea {
     h1 {
         font-size: 22px;
     }
-    .btn{
-        background-color: #ff70c1;
-    }
-    #btn:hover {
-        background-color: #9BBDFD;
-        transform: translateY(-2px);
-    }
 }
