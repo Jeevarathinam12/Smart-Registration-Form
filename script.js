@@ -1,149 +1,121 @@
-
 let form = document.getElementById("form");
-let name = document.getElementById("name");
+let nameInput = document.getElementById("name");
 let email = document.getElementById("email");
 let password = document.getElementById("password");
 let bio = document.getElementById("bio");
 let wordcounter = document.getElementById("wordcounter");
-let btn = document.getElementById("btn");
 
-// Initially errors hidden
-let submitted = false;
 
-// Create error messages
 function createError(input) {
     let error = document.createElement("small");
     error.style.color = "red";
     error.style.display = "block";
+    error.style.marginTop = "6px";
     input.parentElement.appendChild(error);
     return error;
 }
 
-let nameError = createError(name);
+let nameError = createError(nameInput);
 let emailError = createError(email);
 let passwordError = createError(password);
 
+let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Name validation
 function validateName() {
-    if (name.value.trim() === "") {
+    if (nameInput.value.trim() === "") {
         nameError.innerHTML = "Name is required";
         return false;
-    } else {
-        nameError.innerHTML = "";
-        return true;
     }
+    nameError.innerHTML = "";
+    return true;
 }
-
 
 // Email validation
 function validateEmail() {
-    let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     if (email.value.trim() === "") {
         emailError.innerHTML = "Email is required";
         return false;
-    } else if (!pattern.test(email.value.trim())) {
+    } else if (!emailPattern.test(email.value.trim())) {
         emailError.innerHTML = "Invalid email format";
         return false;
-    } else {
-        emailError.innerHTML = "";
-        return true;
     }
+    emailError.innerHTML = "";
+    return true;
 }
-
 
 // Password validation
 function validatePassword() {
-    if (password.value.length < 6) {
-        passwordError.innerHTML =
-            "Password must contain at least 6 characters";
+    if (password.value === "") {
+        passwordError.innerHTML = "Password is required";
         return false;
-    } else {
-        passwordError.innerHTML = "";
-        return true;
+    } else if (password.value.length < 6) {
+        passwordError.innerHTML = "Password must contain at least 6 characters";
+        return false;
     }
+    passwordError.innerHTML = "";
+    return true;
 }
 
+let touched = { name: false, email: false, password: false };
 
-// Check all fields
-function checkForm() {
+nameInput.addEventListener("input", function () {
+    if (touched.name) validateName();
+});
+
+email.addEventListener("input", function () {
+    if (touched.email) validateEmail();
+});
+
+password.addEventListener("input", function () {
+    if (touched.password) validatePassword();
+});
+
+nameInput.addEventListener("blur", function () {
+    touched.name = true;
+    validateName();
+});
+
+email.addEventListener("blur", function () {
+    touched.email = true;
+    validateEmail();
+});
+
+password.addEventListener("blur", function () {
+    touched.password = true;
+    validatePassword();
+});
+
+bio.addEventListener("input", function () {
+    wordcounter.innerHTML = `${bio.value.length}/200 characters`;
+});
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    touched.name = true;
+    touched.email = true;
+    touched.password = true;
+
     let a = validateName();
     let b = validateEmail();
     let c = validatePassword();
 
-    return a && b && c;
-}
-
-
-// Button validation without showing errors
-function updateButton() {
-    let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    let a = name.value.trim() !== "";
-    let b = pattern.test(email.value.trim());
-    let c = password.value.length >= 6;
-
-    btn.disabled = !(a && b && c);
-}
-
-
-// Real-time input events
-name.addEventListener("input", function () {
-    if (submitted) {
-        validateName();
-    }
-    updateButton();
-});
-
-email.addEventListener("input", function () {
-    if (submitted) {
-        validateEmail();
-    }
-    updateButton();
-});
-
-password.addEventListener("input", function () {
-    if (submitted) {
-        validatePassword();
-    }
-    updateButton();
-});
-
-
-// Bio character counter
-bio.addEventListener("input", function () {
-    wordcounter.innerHTML =
-        `${bio.value.length}/200 characters`;
-});
-
-
-// Submit event
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    submitted = true;
-
-    let valid = checkForm();
-
-    if (valid) {
+    if (a && b && c) {
         alert("Registration Successful!");
 
         form.reset();
 
-        submitted = false;
+        touched.name = false;
+        touched.email = false;
+        touched.password = false;
 
         nameError.innerHTML = "";
         emailError.innerHTML = "";
         passwordError.innerHTML = "";
 
         wordcounter.innerHTML = "0/200 characters";
-
-        updateButton();
     }
 });
 
-
-// Initial setup
-btn.disabled = false;
 wordcounter.innerHTML = "0/200 characters";
